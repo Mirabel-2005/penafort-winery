@@ -73,8 +73,8 @@ p{margin:0}
 .menu-btn{display:none;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ivory);cursor:pointer}
 .menu-btn span{display:block;width:18px;height:1.5px;background:currentColor;margin:5px auto;transition:transform .25s}
 @media (max-width:900px){
-  .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:0;background:var(--obsidian);border-bottom:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-left,0px)) 18px;display:none}
-  .links.open{display:flex}
+  .links{position:absolute;left:0;right:0;top:100%;flex-direction:column;align-items:flex-start;gap:0;background:var(--obsidian);border-bottom:1px solid var(--line);padding:6px max(16px,env(safe-area-inset-left,0px)) 18px;display:flex;opacity:0;visibility:hidden;transform:translateY(-10px);transition:opacity .28s ease,transform .28s ease,visibility 0s linear .28s}
+  .links.open{opacity:1;visibility:visible;transform:none;transition:opacity .28s ease,transform .28s ease}
   .links a{width:100%;padding:16px 0;border-bottom:1px solid var(--line);font-size:12px}
   .menu-btn{display:block}
   .navcta .btn{display:none}
@@ -308,6 +308,67 @@ footer .fine{margin-top:44px;padding-top:22px;border-top:1px solid var(--line);d
   .wash.go{animation:none}
   .pcard .ph img{transition:none}
 }
+
+/* ---- motion and interaction layer ---- */
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+.light :focus-visible{outline-color:var(--slate)}
+.btn{transition:background .2s,color .2s,border-color .2s,transform .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn:active{transform:translateY(1px) scale(.98)}
+.round:active,.chip:active,.menu-btn:active{transform:scale(.94)}
+.pcard{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.pcard:hover{transform:translateY(-4px)}
+.pcard:active{transform:translateY(-1px)}
+.pcard:focus-visible{outline-offset:6px;border-radius:6px}
+.wash{display:none}
+#view{transition:opacity .3s ease,transform .3s ease;min-height:60vh}
+#view.leaving{opacity:0;transform:translateY(8px)}
+img.ld{opacity:0}
+img.fadein{animation:imgIn .7s ease both}
+@keyframes imgIn{from{opacity:0}to{opacity:1}}
+/* hero entrance */
+.hero .bottle{animation:bottleIn 1.7s cubic-bezier(.2,.7,.2,1) .15s both}
+.hero .stage .arch{animation:archIn 1.5s cubic-bezier(.2,.7,.2,1) both}
+.hero .stage .ring{animation:ringIn 1.8s ease .2s both}
+@keyframes bottleIn{from{opacity:0;transform:translateY(46px) scale(.96)}to{opacity:1;transform:none}}
+@keyframes archIn{from{clip-path:inset(100% 0 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes ringIn{from{opacity:0}to{opacity:1}}
+/* parallax layers */
+.stage .arch{transform:translate(-50%,var(--py,0px))}
+.stage .ring{transform:translate(-50%,var(--py,0px))}
+.arch-img img,.final .bg img{transform:translate3d(0,var(--py,0px),0) scale(1.16);will-change:transform}
+/* headline reveals */
+.js .split{display:block}
+.js .split .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .08em .16em 0;margin:0 -.08em -.16em 0}
+.js .split .w>span{display:inline-block;transform:translateY(108%);opacity:0;transition:transform 1s cubic-bezier(.2,.7,.2,1),opacity .8s ease;transition-delay:calc(var(--i)*70ms)}
+.js .split.in .w>span{transform:none;opacity:1}
+/* wine pour */
+.pour-head{display:flex;gap:clamp(16px,4vw,56px);align-items:center;justify-content:space-between}
+.pour-head>div:first-child{flex:1;min-width:0}
+.pour{flex:0 0 clamp(84px,11vw,140px);color:var(--slate)}
+.pour svg{display:block;width:100%;height:auto;overflow:visible}
+.pour .stream{fill:none;stroke:var(--slate);stroke-width:5;stroke-linecap:round;stroke-dasharray:160 160;stroke-dashoffset:160}
+.pour .liq{transform:translateY(64px)}
+.pour .wave{animation:waveX 2.4s linear infinite}
+.pour .glass{fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round}
+.pour .rim{fill:none;stroke:var(--gold);stroke-width:1.2;opacity:0;stroke-linecap:round}
+.pour.in .stream{animation:streamPour 2.7s cubic-bezier(.45,0,.3,1) forwards}
+.pour.in .liq{animation:fillUp 2.2s cubic-bezier(.4,0,.2,1) .55s forwards}
+.pour.in .rim{animation:rimIn 1s ease 2.4s forwards}
+@keyframes streamPour{0%{stroke-dashoffset:160}24%{stroke-dashoffset:0}72%{stroke-dashoffset:0}100%{stroke-dashoffset:-160}}
+@keyframes fillUp{to{transform:translateY(0)}}
+@keyframes rimIn{to{opacity:1}}
+@keyframes waveX{to{transform:translateX(-80px)}}
+.totop{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0;text-decoration:underline;text-underline-offset:3px}
+.totop:hover{color:var(--gold)}
+@media (max-width:900px){.menu-btn[aria-expanded="true"] span:first-child{transform:translateY(3.25px) rotate(45deg)}.menu-btn[aria-expanded="true"] span:last-child{transform:translateY(-3.25px) rotate(-45deg)}}
+@media (prefers-reduced-motion:reduce){
+  .hero .bottle,.hero .stage .arch,.hero .stage .ring,img.fadein{animation:none}
+  #view,#view.leaving{transition:none;opacity:1;transform:none}
+  .js .split .w>span{transition:none;transform:none;opacity:1}
+  .pour .stream{stroke-dashoffset:-160}.pour .liq{transform:none}.pour .wave{animation:none}.pour .rim{opacity:1}
+  .arch-img img,.final .bg img{transform:scale(1.04)}
+}
 </style>
 </head>
 <body>
@@ -350,12 +411,14 @@ window.P = function(n){ return window.IMGDATA[n]; };
       <div>
         <h4>Explore</h4>
         <ul>
+          <li><a href="#home">Home</a></li>
           <li><a href="#wines">Our wines</a></li>
           <li><a href="#story">Our story</a></li>
           <li><a href="#pairing">Food pairing</a></li>
           <li><a href="#moments">Moments</a></li>
           <li><a href="#find-us">Where to find us</a></li>
           <li><a href="#contact">Enquiries and wholesale</a></li>
+          <li><a data-wa="Hello Penafort, I would like to place an order." target="_blank" rel="noopener" href="#contact">Order on WhatsApp</a></li>
         </ul>
       </div>
       <div>
@@ -363,7 +426,7 @@ window.P = function(n){ return window.IMGDATA[n]; };
         <ul id="socials"></ul>
       </div>
     </div>
-    <div class="fine"><span>&copy; Penafort Winery</span><span>Please enjoy responsibly. Not for sale to persons under 18.</span></div>
+    <div class="fine"><span>&copy; Penafort Winery</span><span>Please enjoy responsibly. Not for sale to persons under 18.</span><button class="totop" id="toTop" type="button">Back to top &uarr;</button></div>
   </div>
 </footer>
 
@@ -529,7 +592,7 @@ function viewHome(){
   ${WAVE("light","slate")}
   <section class="sec light">
     <div class="wrap">
-      <div class="sec-head"><div><span class="eyebrow">Pairing experiences</span><h2>What to pour with what you cook</h2></div><p>Nigerian favourites matched to the right bottle, from peppered snail to party jollof.</p></div>
+      <div class="pour-head"><div class="sec-head" style="margin-bottom:0"><div><span class="eyebrow">Pairing experiences</span><h2>What to pour with what you cook</h2></div><p>Nigerian favourites matched to the right bottle, from peppered snail to party jollof.</p></div>${pourSVG()}</div><div style="height:clamp(26px,4vw,48px)"></div>
       <div class="pair-grid">${Object.entries(PAIR).map(([k,g])=>`<a class="pair-card rise" href="#pairing"><span class="eyebrow">${g.cats.map(c=>CATS[c].label).join(" / ")}</span><h3>${g.title}</h3><p>${g.short}</p><span class="go">See the pairings</span></a>`).join("")}</div>
     </div>
   </section>
@@ -677,11 +740,11 @@ function viewStory(){
 function viewPairing(){
   return `
   <div class="light">
-    <section class="page-head"><div class="wrap">
+    <section class="page-head"><div class="wrap"><div class="pour-head"><div>
       <span class="eyebrow">Food pairing</span>
       <h1>Pour with <em>purpose.</em></h1>
       <p>Nigerian dishes matched to the sparkling wines, whites and reds in the collection.</p>
-    </div></section>
+    </div>${pourSVG()}</div></div></section>
     <div class="wrap">
       ${Object.entries(PAIR).map(([k,g])=>{
         const ws=W.filter(w=>g.cats.includes(w.cat));
@@ -758,23 +821,36 @@ let first = true, glHandle = null;
 
 function route(){ const h=(location.hash||"#home").slice(1); if(h.startsWith("wine-")) return ["wine",h.slice(5)]; return [["home","wines","story","pairing","moments","find-us","contact"].includes(h)?h:"home"]; }
 
-function render(){
+function render(restoreY){
   const [name,arg]=route();
   if(glHandle){glHandle.stop();glHandle=null;}
   view.innerHTML = name==="home"?viewHome():name==="wines"?viewWines():name==="wine"?viewWine(arg):name==="story"?viewStory():name==="pairing"?viewPairing():name==="moments"?viewMoments():name==="find-us"?viewFind():viewContact();
-  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===name) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
+  document.querySelectorAll("[data-nav]").forEach(a=>{ if(a.dataset.nav===(name==="wine"?"wines":name)) a.setAttribute("aria-current","page"); else a.removeAttribute("aria-current"); });
   links.classList.remove("open"); document.getElementById("menu").setAttribute("aria-expanded","false");
-  window.scrollTo(0,0);
-  wireWA(); observeRise();
+  window.scrollTo(0,restoreY||0);
+  wireWA(); observeRise(); initSplit(); initParallax(); initImages();
+  document.title = name==="home" ? BASE_TITLE : (name==="wine" && BY[arg] ? BY[arg].n+" | " : (PAGE_NAMES[name]||"")+" | ")+(name==="home"?"":BASE_TITLE);
   if(name==="home"){ initFinder(); initScroller(); initBottle(); }
   if(name==="contact") initForm();
 }
 
+const BASE_TITLE = document.title;
+const PAGE_NAMES = {wines:"Our Wines",story:"Our Story",pairing:"Food Pairing",moments:"Moments","find-us":"Where to Find Us",contact:"Contact"};
+try{ history.scrollRestoration="manual"; }catch(e){}
+const scrollMap = {}; let curHash = location.hash||"#home", viaClick = false, navT = 0;
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[href^="#"]'); if(!a) return;
+  viaClick=true; setTimeout(()=>{viaClick=false;},500);
+  const h=a.getAttribute("href");
+  if(h===(location.hash||"#home") && h!=="#"){ e.preventDefault(); window.scrollTo({top:0,behavior:REDUCE?"auto":"smooth"}); }
+});
 function navigate(){
-  const wash=document.getElementById("wash");
-  if(first||REDUCE){ first=false; render(); return; }
-  wash.classList.remove("go"); void wash.offsetWidth; wash.classList.add("go");
-  setTimeout(render,480);
+  scrollMap[curHash]=window.scrollY;
+  const target=location.hash||"#home"; const y=viaClick?0:(scrollMap[target]||0); curHash=target;
+  clearTimeout(navT);
+  if(first||REDUCE){ first=false; render(y); return; }
+  view.classList.add("leaving");
+  navT=setTimeout(()=>{ render(y); requestAnimationFrame(()=>requestAnimationFrame(()=>view.classList.remove("leaving"))); },280);
 }
 addEventListener("hashchange",navigate);
 
@@ -793,7 +869,70 @@ function observeRise(){
   els.forEach(e=>io.observe(e));
 }
 
-document.getElementById("menu").addEventListener("click",e=>{ const o=links.classList.toggle("open"); e.currentTarget.setAttribute("aria-expanded",o); });
+function setMenu(o){ links.classList.toggle("open",o); const m=document.getElementById("menu"); m.setAttribute("aria-expanded",o); m.setAttribute("aria-label",o?"Close menu":"Open menu"); }
+document.getElementById("menu").addEventListener("click",()=>setMenu(!links.classList.contains("open")));
+document.addEventListener("keydown",e=>{ if(e.key==="Escape") setMenu(false); });
+document.addEventListener("click",e=>{ if(links.classList.contains("open") && !e.target.closest("#links,#menu")) setMenu(false); });
+document.getElementById("toTop").addEventListener("click",()=>window.scrollTo({top:0,behavior:REDUCE?"auto":"smooth"}));
+
+/* headline reveals */
+function initSplit(){
+  if(REDUCE||!("IntersectionObserver" in window)) return;
+  const io=new IntersectionObserver(es=>es.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add("in"); io.unobserve(e.target); } }),{rootMargin:"0px 0px -6% 0px"});
+  view.querySelectorAll("h1,h2").forEach(h=>{
+    let i=0;
+    const walk=n=>[...n.childNodes].forEach(c=>{
+      if(c.nodeType===3){
+        const f=document.createDocumentFragment();
+        c.nodeValue.split(/(\s+)/).forEach(t=>{ if(!t) return;
+          if(/^\s+$/.test(t)){ f.appendChild(document.createTextNode(" ")); return; }
+          const o=document.createElement("span"),k=document.createElement("span"); o.className="w"; k.textContent=t; k.style.setProperty("--i",i++); o.appendChild(k); f.appendChild(o); });
+        c.replaceWith(f);
+      } else if(c.nodeType===1) walk(c);
+    });
+    walk(h); h.classList.add("split"); io.observe(h);
+  });
+}
+
+/* parallax: background layers drift slower than the content */
+let parEls=[], parQ=0;
+function initParallax(){
+  parEls=[]; if(REDUCE) return;
+  [[".stage .arch",.10,0],[".stage .ring",.18,0],[".final .bg img",.12,1],[".arch-img img",.09,1]].forEach(([sel,k,both])=>view.querySelectorAll(sel).forEach(el=>parEls.push({el,k,both,box:el.closest(".arch-img,.bg,.stage")||el.parentElement})));
+  parTick();
+}
+function parTick(){
+  parQ=0; const vh=innerHeight;
+  for(const p of parEls){
+    const r=p.box.getBoundingClientRect(); if(r.bottom<-120||r.top>vh+120) continue;
+    let y=-((r.top+r.height/2)-vh/2)*p.k;
+    const lim=p.both?r.height*.075:48; y=Math.max(p.both?-lim:0,Math.min(lim,y));
+    p.el.style.setProperty("--py",y.toFixed(1)+"px");
+  }
+}
+addEventListener("scroll",()=>{ if(!parQ&&parEls.length) parQ=requestAnimationFrame(parTick); },{passive:true});
+addEventListener("resize",()=>{ if(parEls.length) parTick(); });
+
+/* images fade in when they arrive, boxes already reserve their space */
+function initImages(){
+  view.querySelectorAll("img").forEach(i=>{
+    if(i.complete||i.closest(".bottle")) return;
+    i.classList.add("ld");
+    const done=()=>{ if(!i.classList.contains("ld")) return; i.classList.remove("ld"); i.classList.add("fadein"); };
+    i.addEventListener("load",done,{once:true}); i.addEventListener("error",done,{once:true}); setTimeout(done,2500);
+  });
+}
+
+/* wine pour: stream falls, glass fills */
+let pourN=0;
+function pourSVG(){
+  const n=++pourN, bowl="M40 78H120C120 118 108 144 80 148C52 144 40 118 40 78Z";
+  return `<div class="pour rise" aria-hidden="true"><svg viewBox="0 0 160 220"><defs><clipPath id="pc${n}"><path d="${bowl}"/></clipPath><linearGradient id="pg${n}" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8a2d47"/><stop offset="1" stop-color="#35151F"/></linearGradient></defs>
+    <g clip-path="url(#pc${n})"><g class="liq"><g class="wave"><path d="M-80 96q20-8 40 0t40 0t40 0t40 0t40 0t40 0t40 0V160H-80Z" fill="url(#pg${n})"/></g></g></g>
+    <path class="stream" d="M80 -10V132"/>
+    <path class="glass" d="${bowl}"/><path class="glass" d="M80 148V196M50 198H110"/>
+    <path class="rim" d="M48 90C49 110 56 128 68 138"/></svg></div>`;
+}
 
 function initScroller(){
   const sc=document.getElementById("scroller"); if(!sc) return;
@@ -837,7 +976,7 @@ precision highp float;
 #else
 precision mediump float;
 #endif
-varying vec2 v;uniform sampler2D uT;uniform float uRot;uniform vec2 uP[${N}];uniform vec2 uS;uniform vec2 uI;
+varying vec2 v;uniform sampler2D uT;uniform float uRot;uniform float uTime;uniform float uIn;uniform vec2 uP[${N}];uniform vec2 uS;uniform vec2 uI;
   const float PI=3.14159265;
   void main(){
     float t=(v.y-uS.x)/(uS.y-uS.x);
@@ -854,7 +993,11 @@ varying vec2 v;uniform sampler2D uT;uniform float uRot;uniform vec2 uP[${N}];uni
     vec3 c=texture2D(uT,vec2(u/uI.x,v.y/uI.y)).rgb;
     c*=mix(1.,.84,smoothstep(1.5708,1.95,abs(psi)));
     c*=.72+.28*sqrt(max(0.,1.-sx*sx));
-    c+=vec3(exp(-pow((sx-.40)/.085,2.))*.16);
+    float kl=.38+.13*sin(uTime*.35);
+    c+=vec3(exp(-pow((sx-kl)/.075,2.))*.15);
+    c+=vec3(.86,.68,.42)*pow(abs(sx),5.)*.11;
+    c+=vec3(exp(-pow((t-(uIn*1.5-.25))/.07,2.))*.24*(1.-uIn));
+    c*=mix(.5,1.,smoothstep(0.,.55,uIn));
     gl_FragColor=vec4(c*a,a);
   }`;
   const sh=(t,s)=>{const o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return gl.getShaderParameter(o,gl.COMPILE_STATUS)?o:null;};
@@ -868,13 +1011,13 @@ varying vec2 v;uniform sampler2D uT;uniform float uRot;uniform vec2 uP[${N}];uni
   gl.uniform2fv(U("uP"),pts);gl.uniform2f(U("uS"),HERO.y0,HERO.y1);gl.uniform2f(U("uI"),864,1152);
   gl.uniform4f(U("uR"),432-150,86,300,1004);
   const img=new Image();
-  let rot=0,drag=0,vel=0,down=false,lx=0,run=false,raf=0,last=0,ready=false;
+  let rot=0,drag=0,vel=0,down=false,lx=0,run=false,raf=0,last=0,ready=false,tm=0,intro=REDUCE?1:0;
   const resize=()=>{const d=Math.min(devicePixelRatio||1,2),r=wrap.getBoundingClientRect();cv.width=Math.max(2,Math.round(r.width*d));cv.height=Math.max(2,Math.round(r.height*d));gl.viewport(0,0,cv.width,cv.height);};
-  const draw=()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U("uRot"),rot+drag);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
+  const draw=()=>{gl.clearColor(0,0,0,0);gl.clear(gl.COLOR_BUFFER_BIT);gl.uniform1f(U("uRot"),rot+drag);gl.uniform1f(U("uTime"),tm);gl.uniform1f(U("uIn"),intro);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);};
   const tick=ts=>{
     if(!run) return;
     const dt=Math.min(.05,(ts-last)/1000||0);last=ts;
-    if(!down){ if(!REDUCE) rot+=dt*0.42; drag+=vel; vel*=.94; }
+    tm+=dt; intro=Math.min(1,intro+dt/2.4); const ez=intro*intro*(3-2*intro); if(!down){ if(!REDUCE) rot+=dt*0.16*ez; drag+=vel; vel*=.94; }
     draw();raf=requestAnimationFrame(tick);
   };
   const start=()=>{if(run||!ready)return;run=true;last=performance.now();raf=requestAnimationFrame(tick);};
